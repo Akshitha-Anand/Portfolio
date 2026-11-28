@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-obsidian: #05070d;
+  --bg-surface: #090d16;
+  --bg-card: #0b101b;
+  --accent-electric: #00d2ff;
+  --accent-blue: #2563eb;
+  --border-subtle: rgba(56, 189, 248, 0.14);
+  --border-active: rgba(0, 210, 255, 0.38);
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-obsidian);
+  color: #f8fafc;
+}
+
+body {
+  background: radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.14), transparent 38%),
+    radial-gradient(circle at 85% 20%, rgba(0, 210, 255, 0.1), transparent 36%),
+    var(--bg-obsidian);
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Space Grotesk", Inter, system-ui, sans-serif;
+}
+
+/* Custom subtle grid backdrop */
+.bg-obsidian-grid {
+  background-image: linear-gradient(to right, rgba(56, 189, 248, 0.04) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(56, 189, 248, 0.04) 1px, transparent 1px);
+  background-size: 48px 48px;
+}
+
+/* Obsidian surface styles */
+.obsidian-surface {
+  background: rgba(9, 13, 22, 0.85);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(16px);
+}
+
+.obsidian-card {
+  background: linear-gradient(145deg, rgba(17, 24, 39, 0.72), rgba(9, 13, 22, 0.88));
+  border: 1px solid var(--border-subtle);
+  box-shadow: 0 12px 32px -12px rgba(0, 0, 0, 0.7), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(12px);
+}
+
+.obsidian-card:hover {
+  border-color: var(--border-active);
+}
+
+.electric-glow {
+  box-shadow: 0 0 24px rgba(0, 210, 255, 0.25);
+}
