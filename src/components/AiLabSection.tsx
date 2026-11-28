@@ -216,7 +216,7 @@ export default function AiLabSection() {
   };
 
   return (
-    <section id="ai-lab" className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <section id="ai-lab" className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:py-20">
       {/* Subtle Neural Network SVG Backdrop */}
       <div
         aria-hidden="true"

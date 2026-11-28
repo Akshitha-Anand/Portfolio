@@ -17,16 +17,16 @@ export default function AboutSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section id="about" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
+    <section id="about" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:py-20">
       <motion.div
         initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
         viewport={VIEWPORT_CONFIG}
         transition={{ duration: 0.45, ease: OBSIDIAN_EASE }}
-        className="grid gap-8 lg:grid-cols-12 lg:items-stretch"
+        className="grid gap-6 sm:gap-8 lg:grid-cols-12 lg:items-stretch"
       >
         {/* Left: Narrative Introduction */}
-        <div className="obsidian-card flex flex-col justify-between rounded-3xl p-7 sm:p-9 lg:col-span-7">
+        <div className="obsidian-card flex flex-col justify-between rounded-2xl p-6 sm:p-8 lg:col-span-7">
           <div>
             <p className="font-mono text-xs uppercase tracking-[0.2em] text-electric-500">
               About Me
@@ -74,7 +74,7 @@ export default function AboutSection() {
         </div>
 
         {/* Right: Academic Snapshot */}
-        <div className="obsidian-card flex flex-col justify-between rounded-3xl p-7 sm:p-9 lg:col-span-5">
+        <div className="obsidian-card flex flex-col justify-between rounded-2xl p-6 sm:p-8 lg:col-span-5">
           <div>
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-2 font-mono text-xs uppercase tracking-[0.18em] text-electric-500">

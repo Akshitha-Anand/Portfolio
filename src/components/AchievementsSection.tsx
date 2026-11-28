@@ -8,8 +8,8 @@ export default function AchievementsSection() {
   const prefersReducedMotion = useReducedMotion();
 
   return (
-    <section id="achievements" className="mx-auto max-w-6xl px-4 py-16 sm:px-6">
-      <div className="mb-10">
+    <section id="achievements" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:py-20">
+      <div className="mb-8 sm:mb-10">
         <p className="font-mono text-xs uppercase tracking-[0.2em] text-electric-500">
           Recognition &amp; Participation
         </p>

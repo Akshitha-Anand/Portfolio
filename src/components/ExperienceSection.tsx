@@ -17,8 +17,8 @@ export default function ExperienceSection() {
   };
 
   return (
-    <section id="experience" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-      <div className="mb-12 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+    <section id="experience" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:py-20">
+      <div className="mb-8 flex flex-col gap-4 sm:mb-10 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-electric-500">
             Career Timeline

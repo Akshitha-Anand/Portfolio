@@ -12,9 +12,9 @@ export default function HeroSection() {
   return (
     <section
       id="home"
-      className="mx-auto max-w-6xl px-4 pb-14 pt-28 sm:px-6 md:pt-32"
+      className="mx-auto max-w-6xl px-4 pb-10 pt-24 sm:px-6 sm:pb-12 sm:pt-28 lg:pt-32"
     >
-      <div className="grid items-center gap-12 lg:grid-cols-12">
+      <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
         <motion.div
           initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
           animate={{ opacity: 1, y: 0 }}
@@ -30,7 +30,7 @@ export default function HeroSection() {
             initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.55, delay: 0.08, ease: "easeOut" }}
-            className="mt-5 font-display text-4xl font-bold leading-[1.1] tracking-tight text-white sm:text-5xl lg:text-[3.4rem]"
+            className="mt-4 font-display text-3xl font-bold leading-[1.12] tracking-tight text-white xs:text-4xl sm:text-5xl lg:text-[3.25rem]"
           >
             Where Software Engineering Meets{" "}
             <span className="bg-gradient-to-r from-white via-sky-200 to-electric-500 bg-clip-text text-transparent">

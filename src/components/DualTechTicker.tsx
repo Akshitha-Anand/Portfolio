@@ -134,7 +134,7 @@ export default function DualTechTicker() {
       whileInView={{ opacity: 1, y: 0 }}
       viewport={VIEWPORT_CONFIG}
       transition={{ duration: 0.45, ease: OBSIDIAN_EASE }}
-      className="mx-auto max-w-6xl px-4 py-6 sm:px-6"
+      className="mx-auto max-w-6xl px-4 py-4 sm:px-6 sm:py-5"
     >
       <div className="obsidian-card space-y-5 rounded-2xl p-5 sm:p-6">
         <TickerStrip

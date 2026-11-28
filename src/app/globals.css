@@ -3,24 +3,27 @@
 @tailwind utilities;
 
 :root {
-  --bg-obsidian: #05070d;
-  --bg-surface: #090d16;
-  --bg-card: #0b101b;
-  --accent-electric: #00d2ff;
-  --accent-blue: #2563eb;
-  --border-subtle: rgba(56, 189, 248, 0.14);
-  --border-active: rgba(0, 210, 255, 0.38);
+  --bg-obsidian: #080B12;
+  --bg-surface: #0F172A;
+  --bg-navy: #14213D;
+  --bg-card: #0F172A;
+  --accent-electric: #63B3FF;
+  --accent-blue: #2563EB;
+  --text-light: #D6E7FF;
+  --text-muted: #94A3B8;
+  --border-subtle: rgba(99, 179, 255, 0.14);
+  --border-active: rgba(99, 179, 255, 0.36);
 }
 
 html {
   scroll-behavior: smooth;
   background-color: var(--bg-obsidian);
-  color: #f8fafc;
+  color: #D6E7FF;
 }
 
 body {
   background: radial-gradient(circle at 15% 10%, rgba(37, 99, 235, 0.14), transparent 38%),
-    radial-gradient(circle at 85% 20%, rgba(0, 210, 255, 0.1), transparent 36%),
+    radial-gradient(circle at 85% 20%, rgba(99, 179, 255, 0.1), transparent 36%),
     var(--bg-obsidian);
   min-height: 100vh;
   overflow-x: hidden;

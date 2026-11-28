@@ -124,7 +124,7 @@ export default function HeroPortrait() {
       onPointerEnter={handlePointerEnter}
       onPointerLeave={handlePointerLeave}
       style={{ perspective: 1000 }}
-      className="relative mx-auto w-full max-w-[400px] pt-4 sm:pt-0"
+      className="relative mx-auto w-full max-w-[330px] pt-4 sm:max-w-[380px] sm:pt-0 lg:max-w-[400px]"
     >
       {/* Restrained Electric Blue Ambient Aura */}
       <div

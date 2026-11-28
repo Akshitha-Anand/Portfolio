@@ -78,9 +78,9 @@ export default function PortfolioAssistant() {
   };
 
   return (
-    <div className="fixed bottom-5 right-5 z-50">
+    <div className="fixed bottom-4 right-4 z-50">
       {open ? (
-        <div className="obsidian-card flex h-[430px] w-[340px] flex-col overflow-hidden rounded-2xl border border-electric-500/35 sm:w-[370px]">
+        <div className="obsidian-card flex h-[430px] w-[calc(100vw-2rem)] max-w-[370px] flex-col overflow-hidden rounded-2xl border border-electric-500/35">
           <div className="flex items-center justify-between border-b border-slate-800 bg-obsidian-950/90 px-4 py-3">
             <div className="flex items-center gap-2">
               <Bot className="h-4 w-4 text-electric-500" />

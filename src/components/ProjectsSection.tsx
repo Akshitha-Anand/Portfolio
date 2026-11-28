@@ -35,8 +35,8 @@ export default function ProjectsSection() {
       : PROJECTS.filter((project) => project.category === activeCategory);
 
   return (
-    <section id="projects" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-      <div className="flex flex-col gap-6 md:flex-row md:items-end md:justify-between">
+    <section id="projects" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:py-20">
+      <div className="flex flex-col gap-5 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-electric-500">
             Selected Engineering Work
@@ -73,7 +73,7 @@ export default function ProjectsSection() {
       </div>
 
       {/* Large Alternating Project Cards */}
-      <div className="mt-12 space-y-8">
+      <div className="mt-8 space-y-6 sm:mt-10 sm:space-y-8">
         <AnimatePresence mode="popLayout">
         {filteredProjects.map((project, index) => {
           const isReversed = index % 2 === 1;

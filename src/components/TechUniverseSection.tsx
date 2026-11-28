@@ -42,8 +42,8 @@ export default function TechUniverseSection() {
   };
 
   return (
-    <section id="skills" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
-      <div className="mb-10 flex flex-col gap-4 md:flex-row md:items-end md:justify-between">
+    <section id="skills" className="mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-16 lg:py-20">
+      <div className="mb-8 flex flex-col gap-4 sm:mb-10 md:flex-row md:items-end md:justify-between">
         <div>
           <p className="font-mono text-xs uppercase tracking-[0.2em] text-electric-500">
             Interactive Technology Universe

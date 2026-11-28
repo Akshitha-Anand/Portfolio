@@ -17,6 +17,7 @@
 - [x] **Phase 2 (Contact Form)**: Fixed in-memory duplicate lock firing before MongoDB persistence (`hasRecentDuplicateInMemory` / `recordSubmissionInMemory`), fixed `global._mongoClientPromise` caching rejected connection promises on transient outages, added 15s client timeout, and clarified separate DB vs Email status reporting
 - [x] **Phase 3 (Interactive Portrait)**: Added pointer-driven 3D tilt, parallax floating labels, restrained electric-blue spotlight, layered depth shadows, touch-device simplification, and `prefers-reduced-motion` support in `HeroPortrait.tsx` (static portrait fallback active; `public/videos/greeting.mp4` not yet supplied)
 - [x] **Phase 4 (Global Animation Refinement)**: Added unified motion presets (`src/lib/motion.ts`), seamless CSS keyframe marquee with hover pause (`DualTechTicker.tsx` + `globals.css`), `AnimatePresence` project filtering, scroll-triggered timeline/section reveals, and `prefers-reduced-motion` compliance across all sections
+- [x] **Phase 5 (Visual Spacing & Design Refinement)**: Aligned OBSIDIAN color tokens (`#080B12`, `#0F172A`, `#14213D`, `#2563EB`, `#63B3FF`, `#D6E7FF`, `#94A3B8`), standardized section vertical rhythm (`py-14 sm:py-16 lg:py-20`) and heading margins (`mb-8 sm:mb-10`), balanced Hero/Portrait mobile sizing (`360px`–`1440px`), and fixed floating assistant width (`w-[calc(100vw-2rem)]`) to prevent small-mobile overflow
 
 ## Pending External Assets, Credentials & Live Verification
 
