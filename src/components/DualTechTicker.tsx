@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { motion, useReducedMotion } from "framer-motion";
+import { OBSIDIAN_EASE, VIEWPORT_CONFIG } from "@/lib/motion";
 
 const DEVELOPMENT_STACK = [
   "React",
@@ -76,7 +77,7 @@ function TickerStrip({
 
   return (
     <div
-      className="relative overflow-hidden py-1"
+      className="marquee-pause-target relative overflow-hidden py-1"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocusCapture={() => setPaused(true)}
@@ -94,35 +95,22 @@ function TickerStrip({
       {/* Edge fade masks */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-12 bg-gradient-to-r from-obsidian-950 to-transparent"
+        className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-obsidian-950/90 to-transparent sm:w-14"
       />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-12 bg-gradient-to-l from-obsidian-950 to-transparent"
+        className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-obsidian-950/90 to-transparent sm:w-14"
       />
 
-      <motion.div
-        className="flex w-max gap-3"
-        animate={
-          paused
-            ? undefined
-            : {
-                x: direction === "left" ? ["0%", "-50%"] : ["-50%", "0%"],
-              }
-        }
-        transition={{
-          x: {
-            repeat: Infinity,
-            repeatType: "loop",
-            duration: 32,
-            ease: "linear",
-          },
-        }}
+      <div
+        className={`flex w-max gap-3 will-change-transform ${
+          direction === "left" ? "animate-marquee-left" : "animate-marquee-right"
+        }`}
       >
         {duplicated.map((item, idx) => (
           <span
             key={`${item}-${idx}`}
-            className={`shrink-0 rounded-xl border px-4 py-2 font-mono text-xs transition ${
+            className={`shrink-0 rounded-xl border px-4 py-2 font-mono text-xs transition-colors ${
               accent === "electric"
                 ? "border-electric-500/25 bg-obsidian-900/85 text-sky-200 hover:border-electric-500/60"
                 : "border-slate-700/80 bg-obsidian-900/85 text-slate-300 hover:border-electric-400/50"
@@ -131,15 +119,21 @@ function TickerStrip({
             {item}
           </span>
         ))}
-      </motion.div>
+      </div>
     </div>
   );
 }
 
 export default function DualTechTicker() {
+  const prefersReducedMotion = useReducedMotion();
+
   return (
-    <section
+    <motion.section
       aria-label="Core Technology Stack"
+      initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={VIEWPORT_CONFIG}
+      transition={{ duration: 0.45, ease: OBSIDIAN_EASE }}
       className="mx-auto max-w-6xl px-4 py-6 sm:px-6"
     >
       <div className="obsidian-card space-y-5 rounded-2xl p-5 sm:p-6">
@@ -156,6 +150,6 @@ export default function DualTechTicker() {
           accent="slate"
         />
       </div>
-    </section>
+    </motion.section>
   );
 }

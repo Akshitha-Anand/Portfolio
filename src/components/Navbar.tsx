@@ -66,7 +66,12 @@ export default function Navbar() {
   }, []);
 
   return (
-    <header className="fixed inset-x-0 top-3 z-50 mx-auto max-w-6xl px-3 sm:px-6">
+    <motion.header
+      initial={prefersReducedMotion ? false : { opacity: 0, y: -10 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+      className="fixed inset-x-0 top-3 z-50 mx-auto max-w-6xl px-3 sm:px-6"
+    >
       <div
         className={`obsidian-surface flex items-center justify-between rounded-2xl px-4 py-2.5 transition-all duration-300 ${
           scrolled
@@ -177,6 +182,6 @@ export default function Navbar() {
           </motion.nav>
         )}
       </AnimatePresence>
-    </header>
+    </motion.header>
   );
 }

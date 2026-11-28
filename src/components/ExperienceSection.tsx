@@ -4,6 +4,7 @@ import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Briefcase, Calendar, CheckCircle2, ChevronDown } from "lucide-react";
 import { EXPERIENCES } from "@/data/portfolio";
+import { OBSIDIAN_EASE, VIEWPORT_CONFIG } from "@/lib/motion";
 
 export default function ExperienceSection() {
   const [expandedId, setExpandedId] = useState<string | null>(
@@ -33,12 +34,16 @@ export default function ExperienceSection() {
       </div>
 
       <div className="relative space-y-6 before:absolute before:bottom-4 before:left-5 before:top-4 before:hidden before:w-px before:bg-gradient-to-b before:from-electric-500/70 before:via-electric-600/30 before:to-transparent md:before:block">
-        {EXPERIENCES.map((exp) => {
+        {EXPERIENCES.map((exp, idx) => {
           const isExpanded = expandedId === exp.id;
 
           return (
-            <article
+            <motion.article
               key={exp.id}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={VIEWPORT_CONFIG}
+              transition={{ duration: 0.4, delay: idx * 0.05, ease: OBSIDIAN_EASE }}
               className={`obsidian-card relative rounded-3xl transition duration-300 md:ml-14 ${
                 isExpanded
                   ? "border-electric-500/45 shadow-electric-glow"
@@ -139,7 +144,7 @@ export default function ExperienceSection() {
                   </motion.div>
                 )}
               </AnimatePresence>
-            </article>
+            </motion.article>
           );
         })}
       </div>

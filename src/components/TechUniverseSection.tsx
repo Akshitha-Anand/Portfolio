@@ -3,6 +3,7 @@
 import { useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Cpu, FolderGit2, Layers, Sparkles, Wrench } from "lucide-react";
+import { OBSIDIAN_EASE, VIEWPORT_CONFIG } from "@/lib/motion";
 import {
   DomainId,
   TECH_DOMAINS,
@@ -87,7 +88,13 @@ export default function TechUniverseSection() {
       </div>
 
       {/* Interactive Constellation + Inspector */}
-      <div className="grid gap-6 lg:grid-cols-12">
+      <motion.div
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={VIEWPORT_CONFIG}
+        transition={{ duration: 0.45, ease: OBSIDIAN_EASE }}
+        className="grid gap-6 lg:grid-cols-12"
+      >
         {/* Left: Interactive Orbital Node Map (Desktop / Tablet) */}
         <div className="obsidian-card relative hidden overflow-hidden rounded-3xl p-4 md:block lg:col-span-7">
           <div
@@ -301,7 +308,7 @@ export default function TechUniverseSection() {
             </motion.div>
           </AnimatePresence>
         </div>
-      </div>
+      </motion.div>
     </section>
   );
 }

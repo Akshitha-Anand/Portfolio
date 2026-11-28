@@ -16,6 +16,7 @@
 - [x] **Phase 1 (AI Portfolio Assistant)**: Added auto-scroll, 15s `AbortController` timeouts (client & LLM), session `history` forwarding, expanded local grounded fallback coverage, and live-vs-fallback reporting in `AiLabSection.tsx` & `PortfolioAssistant.tsx`
 - [x] **Phase 2 (Contact Form)**: Fixed in-memory duplicate lock firing before MongoDB persistence (`hasRecentDuplicateInMemory` / `recordSubmissionInMemory`), fixed `global._mongoClientPromise` caching rejected connection promises on transient outages, added 15s client timeout, and clarified separate DB vs Email status reporting
 - [x] **Phase 3 (Interactive Portrait)**: Added pointer-driven 3D tilt, parallax floating labels, restrained electric-blue spotlight, layered depth shadows, touch-device simplification, and `prefers-reduced-motion` support in `HeroPortrait.tsx` (static portrait fallback active; `public/videos/greeting.mp4` not yet supplied)
+- [x] **Phase 4 (Global Animation Refinement)**: Added unified motion presets (`src/lib/motion.ts`), seamless CSS keyframe marquee with hover pause (`DualTechTicker.tsx` + `globals.css`), `AnimatePresence` project filtering, scroll-triggered timeline/section reveals, and `prefers-reduced-motion` compliance across all sections
 
 ## Pending External Assets, Credentials & Live Verification
 

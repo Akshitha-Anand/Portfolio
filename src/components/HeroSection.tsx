@@ -4,6 +4,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { ArrowRight, FileDown, Github, Linkedin, Mail, Sparkles } from "lucide-react";
 import HeroPortrait from "@/components/HeroPortrait";
 import { PORTFOLIO_PROFILE } from "@/data/portfolio";
+import { OBSIDIAN_EASE } from "@/lib/motion";
 
 export default function HeroSection() {
   const prefersReducedMotion = useReducedMotion();
@@ -49,25 +50,29 @@ export default function HeroSection() {
           <motion.div
             initial={prefersReducedMotion ? false : { opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5, delay: 0.24, ease: "easeOut" }}
+            transition={{ duration: 0.45, delay: 0.22, ease: OBSIDIAN_EASE }}
             className="mt-8 flex flex-wrap items-center gap-4"
           >
-            <a
+            <motion.a
               href="#projects"
+              whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
               className="electric-glow inline-flex items-center gap-2 rounded-xl bg-electric-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-electric-500 hover:text-obsidian-950 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-500"
             >
               Explore My Work
               <ArrowRight className="h-4 w-4" />
-            </a>
+            </motion.a>
 
-            <a
+            <motion.a
               href="/api/resume"
               download="Akshitha_Anand_Resume.pdf"
+              whileHover={prefersReducedMotion ? undefined : { y: -2 }}
+              whileTap={prefersReducedMotion ? undefined : { scale: 0.98 }}
               className="inline-flex items-center gap-2 rounded-xl border border-slate-700 bg-obsidian-900/80 px-5 py-3 text-sm font-semibold text-slate-200 transition hover:border-electric-500/50 hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-electric-500"
             >
               <FileDown className="h-4 w-4 text-electric-400" />
               Download Resume
-            </a>
+            </motion.a>
           </motion.div>
 
           <div className="mt-8 flex flex-wrap items-center gap-5 text-sm text-slate-400">

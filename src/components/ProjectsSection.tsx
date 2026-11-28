@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import Link from "next/link";
-import { motion, useReducedMotion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { OBSIDIAN_EASE, VIEWPORT_CONFIG } from "@/lib/motion";
 import {
   ArrowUpRight,
   CheckCircle2,
@@ -73,18 +74,21 @@ export default function ProjectsSection() {
 
       {/* Large Alternating Project Cards */}
       <div className="mt-12 space-y-8">
+        <AnimatePresence mode="popLayout">
         {filteredProjects.map((project, index) => {
           const isReversed = index % 2 === 1;
 
           return (
             <motion.article
               key={project.id}
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 20 }}
+              layout={!prefersReducedMotion}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-60px" }}
-              transition={{ duration: 0.45, ease: "easeOut" }}
-              whileHover={prefersReducedMotion ? undefined : { y: -4 }}
-              className="obsidian-card group overflow-hidden rounded-3xl p-6 transition duration-300 sm:p-8"
+              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -10 }}
+              viewport={VIEWPORT_CONFIG}
+              transition={{ duration: 0.4, ease: OBSIDIAN_EASE }}
+              whileHover={prefersReducedMotion ? undefined : { y: -3 }}
+              className="obsidian-card group overflow-hidden rounded-3xl p-6 transition duration-300 hover:border-electric-500/40 hover:shadow-electric-glow sm:p-8"
             >
               <div className="grid items-center gap-8 lg:grid-cols-12">
                 {/* Visual / Screenshot Slot */}
@@ -228,6 +232,7 @@ export default function ProjectsSection() {
             </motion.article>
           );
         })}
+        </AnimatePresence>
       </div>
     </section>
   );

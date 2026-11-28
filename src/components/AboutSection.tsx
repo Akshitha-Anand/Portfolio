@@ -2,6 +2,7 @@
 
 import { motion, useReducedMotion } from "framer-motion";
 import { Award, GraduationCap, MapPin, Sparkles } from "lucide-react";
+import { OBSIDIAN_EASE, VIEWPORT_CONFIG } from "@/lib/motion";
 
 const FOCUS_PILLARS = [
   "Computer Science Engineering",
@@ -18,10 +19,10 @@ export default function AboutSection() {
   return (
     <section id="about" className="mx-auto max-w-6xl px-4 py-20 sm:px-6">
       <motion.div
-        initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+        initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
         whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true, margin: "-60px" }}
-        transition={{ duration: 0.5, ease: "easeOut" }}
+        viewport={VIEWPORT_CONFIG}
+        transition={{ duration: 0.45, ease: OBSIDIAN_EASE }}
         className="grid gap-8 lg:grid-cols-12 lg:items-stretch"
       >
         {/* Left: Narrative Introduction */}
